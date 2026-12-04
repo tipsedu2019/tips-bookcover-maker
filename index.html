@@ -1125,6 +1125,101 @@ window.TIPS_EXTRA_FONT_LIST = [
   }
 ];
 </script>
+<style id="noonnuFontFaces"></style>
+<script type="application/json" id="noonnuFontNotices">{}</script>
+<script>(() => {
+  'use strict';
+  const files = [{"id":"noonnu-pretendard","slug":"pretendard","label":"프리텐다드 (Pretendard)","group":"깔끔한 고딕","serif":false,"coverage":11172,"assets":[{"file":"400.woff2","format":"woff2","weights":"400","bytes":765892},{"file":"700.woff2","format":"woff2","weights":"700","bytes":791156}]},{"id":"noonnu-gowundodum","slug":"gowundodum","label":"고운돋움 (Gowun Dodum)","group":"깔끔한 고딕","serif":false,"coverage":11172,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":1425892}]},{"id":"noonnu-ibmplexsanskr","slug":"ibmplexsanskr","label":"IBM 플렉스 산스 KR","group":"깔끔한 고딕","serif":false,"coverage":11172,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":1005412},{"file":"700.woff","format":"woff","weights":"700","bytes":1006396}]},{"id":"noonnu-nanumgothic","slug":"nanumgothic","label":"나눔고딕 (Nanum Gothic)","group":"깔끔한 고딕","serif":false,"coverage":11172,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":684740},{"file":"700.woff","format":"woff","weights":"700","bytes":780280}]},{"id":"noonnu-sunflower","slug":"sunflower","label":"해바라기 (Sunflower)","group":"깔끔한 고딕","serif":false,"coverage":2350,"assets":[{"file":"500.woff","format":"woff","weights":"500","bytes":223172},{"file":"700.woff","format":"woff","weights":"700","bytes":233644}]},{"id":"noonnu-gowunbatang","slug":"gowunbatang","label":"고운바탕 (Gowun Batang)","group":"차분한 명조·바탕","serif":true,"coverage":11172,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":1795432},{"file":"700.woff","format":"woff","weights":"700","bytes":1585344}]},{"id":"noonnu-hahmlet","slug":"hahmlet","label":"함렛 (Hahmlet)","group":"차분한 명조·바탕","serif":true,"coverage":2788,"assets":[{"file":"100-900.woff","format":"woff","weights":"100 900","bytes":1329812}]},{"id":"noonnu-nanummyeongjo","slug":"nanummyeongjo","label":"나눔명조 (Nanum Myeongjo)","group":"차분한 명조·바탕","serif":true,"coverage":11172,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":1031956},{"file":"700.woff","format":"woff","weights":"700","bytes":1109044}]},{"id":"noonnu-diphylleia","slug":"diphylleia","label":"산하엽 (Diphylleia)","group":"차분한 명조·바탕","serif":true,"coverage":2781,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":654232}]},{"id":"noonnu-gaegu","slug":"gaegu","label":"개구 (Gaegu)","group":"손글씨·강조 제목","serif":false,"coverage":2350,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":724180},{"file":"700.woff","format":"woff","weights":"700","bytes":1042808}]},{"id":"noonnu-eastseadokdo","slug":"eastseadokdo","label":"동해독도 (East Sea Dokdo)","group":"손글씨·강조 제목","serif":false,"coverage":2484,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":828908}]},{"id":"noonnu-kiranghaerang","slug":"kiranghaerang","label":"기랑해랑 (Kirang Haerang)","group":"손글씨·강조 제목","serif":false,"coverage":2479,"assets":[{"file":"400.woff","format":"woff","weights":"400","bytes":2289780}]}];
+  const assetBase = location.protocol === 'file:'
+    ? new URL('https://tips-bookcover-maker.vercel.app/')
+    : new URL('./', document.baseURI);
+  const prefix = 'Tips Noonnu ';
+  const fontTypes = {ttf:{mime:'ttf', css:'truetype'},woff:{mime:'woff',css:'woff'},woff2:{mime:'woff2',css:'woff2'}};
+  const known = new Map(files.map(entry => [entry.id, entry]));
+  const choice = entry => ({
+    id:entry.id,label:entry.label,group:entry.group,
+    family:'"' + prefix + entry.id + '", ' +
+      (entry.serif ? "'Tips KR Serif', 'Tips Sans', Batang, serif" : "'Tips Sans', 'Malgun Gothic', sans-serif")
+  });
+  const loads=new Map();
+  const noticeMap=new Map();
+  const sheet=()=>document.getElementById('noonnuFontFaces');
+  function rules(id) {
+    return Array.from(sheet().sheet.cssRules).filter(rule =>
+      rule.style?.getPropertyValue('font-family').trim().replace(/^['"]|['"]$/g,'') === prefix+id);
+  }
+  function hydrateNotices() {
+    const node=document.getElementById('noonnuFontNotices');
+    if(!node?.textContent.trim())return;
+    try{
+      for(const [id,value] of Object.entries(JSON.parse(node.textContent))) {
+        if(known.has(id)&&typeof value==='string'&&value.length<=20000&&/SIL OPEN FONT LICENSE/i.test(value)) noticeMap.set(id,value);
+      }
+    }catch{}
+  }
+  const keys=['titleFont','backFont','infoFont'];
+  const ids=books=>[...new Set(books.filter(Boolean).flatMap(book=>keys.map(key=>book[key])).filter(id=>known.has(id)))];
+  function read(url) {
+    return fetch(new URL(url,assetBase),{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)}).then(r=>{
+      if(!r.ok)throw new Error('글꼴을 다운로드할 수 없습니다.');
+      return r;
+    });
+  }
+  async function fetchAsset(entry,spec) {
+    const r=await read('fonts/v1/'+entry.slug+'/'+spec.file);
+    const b=await r.arrayBuffer();
+    if(b.byteLength!==spec.bytes||b.byteLength>10_000_000)throw new Error('글꼴 파일 크기가 맞지 않습니다.');
+    const sig=Array.from(new Uint8Array(b,0,4));
+    if(sig.join()!==({woff2:'119,79,70,50',woff:'119,79,70,70',ttf:'0,1,0,0'}[spec.format]))throw new Error('글꼴 파일 형식이 맞지 않습니다.');
+    const data=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+      reader.onerror=reader.onabort=reject;
+      reader.readAsDataURL(new Blob([b],{type:'font/'+fontTypes[spec.format].mime}));
+    });
+    return '@font-face{font-family:"'+prefix+entry.id+'";font-style:normal;font-weight:'+spec.weights+
+      ';font-display:swap;src:url("data:font/'+fontTypes[spec.format].mime+';base64,'+data+'") format("'+fontTypes[spec.format].css+'");}';
+  }
+  function load(id) {
+    const entry=known.get(id);
+    if(!entry)return Promise.resolve();
+    if(loads.has(id))return loads.get(id);
+    const promise=(async()=>{
+      hydrateNotices();
+      const existing=rules(id);
+      if(existing.length===0) {
+        const [css,license]=await Promise.all([
+          Promise.all(entry.assets.map(a=>fetchAsset(entry,a))),
+          noticeMap.has(id) ? noticeMap.get(id) : read('fonts/v1/'+entry.slug+'/OFL.txt').then(r=>r.text())
+        ]);
+        if(typeof license!=='string'||license.length>20000||!/SIL OPEN FONT LICENSE/i.test(license))throw new Error('글꼴 사용 조건을 확인하지 못했습니다.');
+        noticeMap.set(id,license);
+        sheet().append(document.createTextNode(css.join('\n')));
+      }
+      if(rules(id).length!==entry.assets.length||!noticeMap.has(id)||!document.fonts)throw new Error('글꼴을 열지 못했습니다.');
+      const family='"'+prefix+id+'"';
+      const weights=[...new Set(entry.assets.map(spec=>spec.weights.split(' ')[0]))];
+      const loaded=await Promise.all(weights.map(n=>document.fonts.load(n+' 32px '+family,'교재 Aa 01')));
+      if(loaded.some(types=>!types.length||types.some(type=>type.status!=='loaded')))throw new Error('글꼴을 열지 못했습니다.');
+    })();
+    loads.set(id,promise);
+    promise.catch(()=>{if(loads.get(id)===promise)loads.delete(id)});
+    return promise;
+  }
+  function snapshot(books,target) {
+    const used=ids(books);
+    target.querySelector('#noonnuFontFaces').textContent=used.flatMap(id=>rules(id).map(r=>r.cssText)).join('\n');
+    target.querySelector('#noonnuFontNotices').textContent=JSON.stringify(Object.fromEntries(used.map(id=>[id,noticeMap.get(id)])))
+      .replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  }
+  window.TIPS_NOONNU=Object.freeze({
+    choices:files.map(choice), ids, load, snapshot,
+    prepare:books=>Promise.all(ids(books).map(load)),
+    limited:id=>known.has(id)&&known.get(id).coverage<11172
+  });
+})();
+
+</script>
 <script>/*
  * Brotli v1.1.0, js/decode.min.js, Git blob a760fc454dd2bcb383fa9fdcc16a1868da068273
  * https://github.com/google/brotli/blob/v1.1.0/js/decode.min.js
@@ -1338,7 +1433,7 @@ window.TIPS_BROTLI = function decompressFontData(bytes, expectedLength) {
     {id:'sans', label:'Noto Sans CJK KR', family:"'Tips Sans', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"},
     {id:'hand', label:'Dongle (동글)', family:"'Tips Hand', 'Tips Sans', 'Malgun Gothic', sans-serif"}
   ];
-  const bundled = () => [...builtin, ...(window.TIPS_EXTRA_FONT_LIST || [])];
+  const bundled = () => [...builtin, ...(window.TIPS_EXTRA_FONT_LIST || []), ...window.TIPS_NOONNU.choices];
   const faces = new Map();
   const pending = new Set();
   let generation = 0;
@@ -1519,7 +1614,7 @@ window.TIPS_BROTLI = function decompressFontData(bytes, expectedLength) {
     const info = role === 'infoFont' || role === 'info';
     return [...bundled(), ...faces.values()]
       .filter(option => info || option.id !== 'fraunces')
-      .map(({id,label}) => ({id, label:info && id === 'original' ? 'Fraunces + Noto Sans CJK KR' : label}));
+      .map(({id,label,group}) => ({id, group:group || (faces.has(id) ? '직접 추가한 글꼴' : '기존 기본 글꼴'), label:info && id === 'original' ? 'Fraunces + Noto Sans CJK KR' : label}));
   }
 
   async function ready() {
@@ -2143,7 +2238,7 @@ window.TIPS_BROTLI = function decompressFontData(bytes, expectedLength) {
       text.getAttribute('font-family').split(',').map(unquote)
     ));
     const rules = [];
-    for (const id of ['coverFonts','customFontFaces']) {
+    for (const id of ['coverFonts','customFontFaces','noonnuFontFaces']) {
       const sheet = document.getElementById(id)?.sheet;
       if (!sheet) continue;
       for (const rule of sheet.cssRules) {
@@ -3180,16 +3275,31 @@ window.TIPS_DESIGN_PRESETS = [
   function renderFontMenus(){
     for(const field of $$('.font-select')){
       const choices=typeAPI.choices(field.dataset.key);
-      const options=choices.map(choice=>{
+      const groups=new Map();
+      for(const choice of choices){
+        if(!groups.has(choice.group)){
+          const group=elem('optgroup');group.label=choice.group;groups.set(choice.group,group);
+        }
         const option=elem('option','',choice.label);option.value=choice.id;
-        return option;
-      });
-      field.replaceChildren(...options);
+        groups.get(choice.group).append(option);
+      }
+      field.replaceChildren(...groups.values());
     }
   }
+  const noonnuPreviewReady=new Set(),noonnuPreviewPending=new Set();
   function syncType(){
     const book=active();
     if(!book)return;
+    for(const id of window.TIPS_NOONNU.ids([book])){
+      if(noonnuPreviewReady.has(id)||noonnuPreviewPending.has(id))continue;
+      noonnuPreviewPending.add(id);
+      window.TIPS_NOONNU.load(id).then(()=>{
+        noonnuPreviewReady.add(id);
+        if(window.TIPS_NOONNU.ids([active()]).includes(id))requestAnimationFrame(paint);
+      },()=>{
+        if(window.TIPS_NOONNU.ids([active()]).includes(id))showFontStatus('글꼴을 불러오지 못했습니다. 연결을 확인한 뒤 다시 선택해 주세요.',true);
+      }).finally(()=>noonnuPreviewPending.delete(id));
+    }
     for(const group of typeGroups){
       const select=$('[data-key="'+group+'Font"]');
       select.value=book[group+'Font'];
@@ -3208,8 +3318,12 @@ window.TIPS_DESIGN_PRESETS = [
     window.TIPS_SELECTS.refresh();
     const usesFraunces=typeGroups.some(group=>['original','fraunces'].includes(book[group+'Font']));
     const hint=$('#fontFallbackHint');
-    hint.hidden=!usesFraunces;
-    hint.textContent=book.infoFont==='original'?'Fraunces의 한글은 Noto Serif CJK KR, 학원 정보는 Noto Sans CJK KR로 표시됩니다.':'Fraunces의 한글은 Noto Serif CJK KR로 표시됩니다.';
+    const partial=typeGroups.some(group=>window.TIPS_NOONNU.limited(book[group+'Font']));
+    hint.hidden=!usesFraunces&&!partial;
+    hint.textContent=[
+      usesFraunces?(book.infoFont==='original'?'Fraunces의 한글은 Noto Serif CJK KR, 학원 정보는 Noto Sans CJK KR로 표시됩니다.':'Fraunces의 한글은 Noto Serif CJK KR로 표시됩니다.'):'',
+      partial?'일부 손글씨·제목용 글꼴에 없는 글자는 기본 한글 글꼴로 표시됩니다.':''
+    ].filter(Boolean).join(' ');
   }
   function syncFields(){
     if(!active())return;
@@ -3435,6 +3549,7 @@ window.TIPS_DESIGN_PRESETS = [
     const doc=document.documentElement.cloneNode(true);
     window.TIPS_SELECTS.beforeSnapshot(doc);
     const copy={...data,id:uid(),fonts:typeAPI.getLibrary()};
+    window.TIPS_NOONNU.snapshot(data.books,doc);
     doc.querySelector('#customFontFaces').replaceChildren();
     doc.querySelector('#fontStatus').textContent='';doc.querySelector('#fontStatus').hidden=true;
     doc.querySelector('#fontFile').disabled=false;
@@ -3461,6 +3576,7 @@ window.TIPS_DESIGN_PRESETS = [
   $('#saveHtml').onclick=async()=>{
     try{
       await window.coverFontsReady();
+      await window.TIPS_NOONNU.prepare(data.books);
       const blob=new Blob([serializeProject()],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);
       const a=elem('a');a.href=url;a.download=filename()+'_편집본.html';document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);toast('현재 편집 내용이 담긴 HTML을 저장합니다.');
@@ -3534,7 +3650,7 @@ window.TIPS_DESIGN_PRESETS = [
       toast(spread?'바로제본용 490 × 323 mm 표지 한 쪽을 PDF로 저장합니다.':'앞표지와 뒤표지를 A4 PDF로 저장합니다.');
     }else $('#confirmPdfExport').focus({preventScroll:true});
   };
-  $('#printBtn').onclick=async()=>{await window.coverFontsReady();if(active())window.print()};
+  $('#printBtn').onclick=async()=>{try{await window.coverFontsReady();if(active())window.print()}catch{showFontStatus('선택한 글꼴을 불러올 수 없어 인쇄를 멈췄습니다.',true)}};
   function showFontStatus(message,isError=false){
     const n=$('#fontStatus');n.hidden=false;n.textContent=message;n.dataset.error=String(isError);
   }
@@ -3661,6 +3777,7 @@ window.TIPS_DESIGN_PRESETS = [
   }).then(paint);
   window.coverFontsReady=async()=>{
     await initialized;await pendingImport;await typeAPI.ready();
+    await window.TIPS_NOONNU.prepare([active()]);
     if(document.fonts)await document.fonts.ready;paint();
   };
   galleryView=window.TIPS_GALLERY.init({designs,getState:()=>({book:active()||null,common:data.common}),

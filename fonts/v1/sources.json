@@ -1,0 +1,332 @@
+[
+  {
+    "id": "pretendard",
+    "label": "프리텐다드 (Pretendard)",
+    "group": "깔끔한 고딕",
+    "origin": "https://github.com/orioncactus/pretendard/tree/7aeb0698819be2b4097dae8ec8fe6a795e5cf3ae",
+    "licensePath": "fonts/v1/pretendard/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/orioncactus/pretendard/7aeb0698819be2b4097dae8ec8fe6a795e5cf3ae/LICENSE",
+    "licenseSha256": "82e9c8a4b203261f10ddba1296422d64914ff3d4b7bd8a12896d03f0f088d70a",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff2",
+        "format": "woff2",
+        "weights": "400",
+        "bytes": 765892,
+        "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63",
+        "source": "https://raw.githubusercontent.com/orioncactus/pretendard/7aeb0698819be2b4097dae8ec8fe6a795e5cf3ae/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2"
+      },
+      {
+        "file": "700.woff2",
+        "format": "woff2",
+        "weights": "700",
+        "bytes": 791156,
+        "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362",
+        "source": "https://raw.githubusercontent.com/orioncactus/pretendard/7aeb0698819be2b4097dae8ec8fe6a795e5cf3ae/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2"
+      }
+    ]
+  },
+  {
+    "id": "gowundodum",
+    "label": "고운돋움 (Gowun Dodum)",
+    "group": "깔끔한 고딕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowundodum",
+    "licensePath": "fonts/v1/gowundodum/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowundodum/OFL.txt",
+    "licenseSha256": "a7c73f9521cd646bbdfb6684c99a62311bbd7bce11898dc11ef0b3c69eda1aca",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 1425892,
+        "sha256": "6106b271ceb418d52cb13558aba35910ba78a71124c8963b8d820081f3fa79cb",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowundodum/GowunDodum-Regular.ttf",
+        "sourceSha256": "a6e457933227483a11758fd0947bc74422a106d46f0bf057fdaa5af94a30067d",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "ibmplexsanskr",
+    "label": "IBM 플렉스 산스 KR",
+    "group": "깔끔한 고딕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/ibmplexsanskr",
+    "licensePath": "fonts/v1/ibmplexsanskr/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/ibmplexsanskr/OFL.txt",
+    "licenseSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 1005412,
+        "sha256": "0c8b1d3ce4b3deb6a7b36b3af5992a7e955bc2b03a2ea7a44771ec13b9623634",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/ibmplexsanskr/IBMPlexSansKR-Regular.ttf",
+        "sourceSha256": "53750379270312368cf7641901f43a98dd892e3d9d5798cf25cdc245c85c71c0",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 1006396,
+        "sha256": "bc1fb8870d0f0f8b79eaf0d086409f45e766db40c17db9f4d82efda8b7ba8ba9",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/ibmplexsanskr/IBMPlexSansKR-Bold.ttf",
+        "sourceSha256": "9d82a8be5330f6d7b53121262867b402baca672eb69b852928f06d185d357f7d",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "nanumgothic",
+    "label": "나눔고딕 (Nanum Gothic)",
+    "group": "깔끔한 고딕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanumgothic",
+    "licensePath": "fonts/v1/nanumgothic/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanumgothic/OFL.txt",
+    "licenseSha256": "eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 684740,
+        "sha256": "a112a423975cb0fd4db7edfbd003f6a061ffd179fd4afe31086bafd7e095b0c7",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanumgothic/NanumGothic-Regular.ttf",
+        "sourceSha256": "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 780280,
+        "sha256": "ab54dde26fcc5b59d740ce333363114976d971f5beca63b76d41d35f0a97ab1e",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanumgothic/NanumGothic-Bold.ttf",
+        "sourceSha256": "f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "sunflower",
+    "label": "해바라기 (Sunflower)",
+    "group": "깔끔한 고딕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/sunflower",
+    "licensePath": "fonts/v1/sunflower/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/sunflower/OFL.txt",
+    "licenseSha256": "a9b40759b5821a0c2ad07cbd2c2a61dca4b3e222e6370a7d5bfb6b373bf4fb10",
+    "hangulCoverage": 2350,
+    "files": [
+      {
+        "file": "500.woff",
+        "format": "woff",
+        "weights": "500",
+        "bytes": 223172,
+        "sha256": "193cf49856e8664c0187935537cec6cf5aff0ed8a30eec0168e751531aeca710",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/sunflower/Sunflower-Medium.ttf",
+        "sourceSha256": "6e216d6b2f77a850f6b73be25633d09e03385dfa63a3a632f9e7d83a90ea7f79",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 233644,
+        "sha256": "3c243c20f7b2b8b53cee3df86952f4580abb4274511f06c73adcf082e03e8315",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/sunflower/Sunflower-Bold.ttf",
+        "sourceSha256": "6b033627817f6619433afe82028013dc45a78ff82406b1dbe5b16e1bbc370e0a",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "gowunbatang",
+    "label": "고운바탕 (Gowun Batang)",
+    "group": "차분한 명조·바탕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowunbatang",
+    "licensePath": "fonts/v1/gowunbatang/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowunbatang/OFL.txt",
+    "licenseSha256": "49a57cc769fa9affd6eefb9070a61e3d3f6b757c97cafb15848bc6d1c81acc78",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 1795432,
+        "sha256": "813c3bcc706989a7a987e00e93752dcfffd74092787b74ca9ecafc82782d8df7",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowunbatang/GowunBatang-Regular.ttf",
+        "sourceSha256": "466c593e7147412e748af4856d5ad14709b5a860bdf62b9c2546f2c5874e9849",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 1585344,
+        "sha256": "ddc0cbdc34685e1de46c5c46ae6aa0548ee129e90130929099395c56df250779",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gowunbatang/GowunBatang-Bold.ttf",
+        "sourceSha256": "dbfcaa646e5831e7478524924f02906f550285a5050699b4e38c9950b3ec4b94",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "hahmlet",
+    "label": "함렛 (Hahmlet)",
+    "group": "차분한 명조·바탕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/hahmlet",
+    "licensePath": "fonts/v1/hahmlet/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/hahmlet/OFL.txt",
+    "licenseSha256": "ddadb10d28a303e3ef3b1f7ec55d3027903b9ec566d2f87d3ee03f3c87c91711",
+    "hangulCoverage": 2788,
+    "files": [
+      {
+        "file": "100-900.woff",
+        "format": "woff",
+        "weights": "100 900",
+        "bytes": 1329812,
+        "sha256": "8898bb3c37c1e5d0ae59f95ad52106f7adf2c3c25dd29ace75ff4552570a4cfe",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+        "sourceSha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "nanummyeongjo",
+    "label": "나눔명조 (Nanum Myeongjo)",
+    "group": "차분한 명조·바탕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanummyeongjo",
+    "licensePath": "fonts/v1/nanummyeongjo/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanummyeongjo/OFL.txt",
+    "licenseSha256": "8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c",
+    "hangulCoverage": 11172,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 1031956,
+        "sha256": "5a1d55fb0e089ea6bab63b21fb4eba6ec553748c8dd945c1658ded0eb238f204",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+        "sourceSha256": "7ed9e8653a8ed04285d51dc343ffea6eb3d9c73afc27383ea8929ee4ffd03205",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 1109044,
+        "sha256": "e26713854ee4092e5c155620240681a8b7b84354d9d39e94ec45b2fd77ca48d6",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+        "sourceSha256": "bc9ed8e60d93fe6db054b8fb988481b625f2eef8cb2317ad0e9834681b8fe3f3",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "diphylleia",
+    "label": "산하엽 (Diphylleia)",
+    "group": "차분한 명조·바탕",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/diphylleia",
+    "licensePath": "fonts/v1/diphylleia/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/diphylleia/OFL.txt",
+    "licenseSha256": "9279f4143833810493f74b4520c8b8fce2526d9df2da9564ffe897e065e1d461",
+    "hangulCoverage": 2781,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 654232,
+        "sha256": "5ae634d2f92a4a2a0bc14749186f47a4cf709150aa234174e9496a63bd4c0c8e",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/diphylleia/Diphylleia-Regular.ttf",
+        "sourceSha256": "a0f505e19758bbe69da3e1cdd89fac74e69e851aa82195a61c861bcee7a53293",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "gaegu",
+    "label": "개구 (Gaegu)",
+    "group": "손글씨·강조 제목",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gaegu",
+    "licensePath": "fonts/v1/gaegu/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gaegu/OFL.txt",
+    "licenseSha256": "53a9ce47085d9fef613c7ecb3730dc80d25962510bbea231b89564f58240f251",
+    "hangulCoverage": 2350,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 724180,
+        "sha256": "84371cdde23cad7720b6ee21da588575b0a431958fc3c399caa58792aecc0919",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gaegu/Gaegu-Regular.ttf",
+        "sourceSha256": "aa52c98336f7c62e2896fc8b12b56a75d5b476d88a2f104b0980f4f7ce0adfc3",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      },
+      {
+        "file": "700.woff",
+        "format": "woff",
+        "weights": "700",
+        "bytes": 1042808,
+        "sha256": "1b82656e01b9e0f83587e729b1cef5d3fef0f14a306571e1d999a8d2e63522c9",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/gaegu/Gaegu-Bold.ttf",
+        "sourceSha256": "cc38a4af9506a45254d1ce07c589ec473d9e5f0be319e5a77b17c214903f8c1c",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "eastseadokdo",
+    "label": "동해독도 (East Sea Dokdo)",
+    "group": "손글씨·강조 제목",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/eastseadokdo",
+    "licensePath": "fonts/v1/eastseadokdo/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/eastseadokdo/OFL.txt",
+    "licenseSha256": "39de3de5f1873f89bca4af37823ab22e28e88d0d8f7fe2f07e82e9e6e9bf7b70",
+    "hangulCoverage": 2484,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 828908,
+        "sha256": "0a8fc83b1800e4703f36b2a72c6d899c8bcc5436a00bbbfd7afc598fa5a392ad",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/eastseadokdo/EastSeaDokdo-Regular.ttf",
+        "sourceSha256": "8cebb39d375134fdbcedef9bf4ec4f6c3f02c39ed0aacd6e83f7a0f435e593b2",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  },
+  {
+    "id": "kiranghaerang",
+    "label": "기랑해랑 (Kirang Haerang)",
+    "group": "손글씨·강조 제목",
+    "origin": "https://github.com/google/fonts/tree/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/kiranghaerang",
+    "licensePath": "fonts/v1/kiranghaerang/OFL.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/kiranghaerang/OFL.txt",
+    "licenseSha256": "7e896665d0863d2a17a671001dbe2528a5f9302f1dff9222af8b0834e9088d0c",
+    "hangulCoverage": 2479,
+    "files": [
+      {
+        "file": "400.woff",
+        "format": "woff",
+        "weights": "400",
+        "bytes": 2289780,
+        "sha256": "9885b9bb9e85c7a3e5c232636137dfbb4f521de3facbaa0d61d04cfea68f6b91",
+        "source": "https://raw.githubusercontent.com/google/fonts/968634d4d33dfa242e85beec3f738fbe5db237c4/ofl/kiranghaerang/KirangHaerang-Regular.ttf",
+        "sourceSha256": "d677d28d466989017c520f00a2a7794ea581ea3d9fa9a830fbb44f1015eac72d",
+        "conversion": "lossless WOFF packaging; all decoded OpenType tables byte-identical"
+      }
+    ]
+  }
+]
