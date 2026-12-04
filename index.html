@@ -296,9 +296,12 @@
   #googleFeedback:empty { display:none }
   #googleFeedback[data-error="true"],#googleFeedback[role="alert"],#googleFeedback.form-error { color:#923d36 }
   .google-filters,.google-more,.google-preview{margin:0 20px 10px}
-  .google-filters{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:#46544b;font-size:12px}
-  #googleLanguage{min-height:38px;border:1px solid #d4d9d5;border-radius:8px;background:white;padding:4px 8px;color:#23352b;font:inherit}
-  #googleCount{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+  .google-filters{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;color:#46544b;font-size:12px}
+  .google-language-field{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:min(144px,100%);min-width:0}
+  .google-language-field label{color:#48584e;font-weight:670;line-height:1.3}
+  .google-language-field > select#googleLanguage{width:100%;min-height:44px;border:1px solid #cfd5d0;border-radius:10px;background:#fff;padding:8px 10px;color:#243028;font:inherit}
+  #googleCount{min-width:0;margin-inline-start:auto;max-width:100%;padding-block-end:12px;color:#536359;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere;text-align:end}
+  .tp-list-compact .tp-option{min-height:40px}
   .google-more:not(:has(button:not([hidden]))){display:none}
   .google-more .action{width:100%;min-height:40px}
   .google-preview{padding:10px 13px;border:1px solid #dce4df;border-radius:10px;background:#f8faf9}
@@ -1012,7 +1015,13 @@
 <dialog id="googleDialog" class="dialog" aria-labelledby="googleHeading"><form id="googleForm">
   <div class="dialog-bar"><h2 id="googleHeading">Google Fonts에서 추가</h2><button type="button" class="icon-button close-dialog" aria-label="닫기"><i data-icon="x"></i></button></div>
   <label class="field google-search"><span>글꼴 이름</span><input type="search" id="googleName" placeholder="예: 함렛, Libre Baskerville" maxlength="95" autocomplete="off" required><small>한글 또는 영문 이름으로 검색하세요. 글꼴은 선택할 때만 불러옵니다.</small></label>
-  <div class="google-filters"><label for="googleLanguage">글자 지원</label><select id="googleLanguage"><option value="all">전체</option><option value="ko">한글 지원</option><option value="en">영문 지원</option></select><span id="googleCount" role="status"></span></div>
+  <div class="google-filters">
+    <div class="google-language-field">
+      <label for="googleLanguage">글자 지원</label>
+      <select id="googleLanguage" data-picker="compact"><option value="all">전체 글꼴</option><option value="ko">한글 지원</option><option value="en">영문 지원</option></select>
+    </div>
+    <span id="googleCount" role="status"></span>
+  </div>
   <div id="googleChoices" class="google-choices" role="group" aria-label="Google 글꼴 검색 결과"></div>
   <div class="google-more"><button id="googleMore" class="action secondary" type="button" hidden>더 보기</button></div>
   <div id="googlePreview" class="google-preview" hidden><p id="googlePreviewLabel" role="status"></p><p id="googleSample"></p></div>
@@ -2965,7 +2974,7 @@ window.TIPS_DESIGN_PRESETS = [
     const vw=viewport?.width||document.documentElement.clientWidth, vh=viewport?.height||document.documentElement.clientHeight;
     if (rect.bottom < vy || rect.top > vy+vh) { dismiss(); return; }
     const gutter=8, gap=5;
-    const width=Math.min(Math.max(rect.width,240), vw-2*gutter);
+    const width=Math.min(Math.max(rect.width,item.select.dataset.picker==='compact'?144:240),vw-2*gutter);
     panel.style.width=width+'px';
     const left=Math.max(vx+gutter,Math.min(rect.left,vx+vw-width-gutter));
     panel.style.left=left+'px';
@@ -2999,7 +3008,9 @@ window.TIPS_DESIGN_PRESETS = [
     dismiss();
     const list=document.createElement('div');
     item.list=list;open=item;item.search='';item.searchAt=0;
-    list.id=item.id+'-list';list.className='tp-list';list.setAttribute('role','listbox');
+    list.id=item.id+'-list';list.className='tp-list';
+    if(item.select.dataset.picker==='compact')list.classList.add('tp-list-compact');
+    list.setAttribute('role','listbox');
     list.setAttribute('aria-label',labelOf(item.select));
     const host=item.select.closest('dialog[open]') || document.body;
     if (typeof list.showPopover==='function') list.setAttribute('popover','manual');
