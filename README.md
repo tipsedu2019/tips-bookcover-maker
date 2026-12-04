@@ -8,6 +8,12 @@
 
 추가 글꼴은 SIL Open Font License로 배포된 출처를 확인했습니다. 정확한 원본 위치와 해시, 라이선스는 [글꼴 출처 목록](fonts/v1/sources.json)과 각 폴더의 `OFL.txt`에 있습니다. WOFF로 포장한 파일의 OpenType 테이블과 이름·라이선스 메타데이터는 원본과 바이트 단위로 같습니다. 글꼴 무결성 검사는 `node scripts/test-font-catalog.mjs`로 실행합니다.
 
+### Google Fonts 검색과 브라우저 미리보기
+
+**글꼴 → Google Fonts에서 추가**에서 한글·영문 글자 지원을 선택하거나 이름을 검색할 수 있습니다. 이름 목록은 창을 열 때만 받고, 글꼴을 하나 고르면 고정 예시 문구로만 그 글꼴의 웹 미리보기를 내려받습니다. 편집 중인 표지 문구는 외부 글꼴 서비스에 보내지 않습니다. **글꼴 적용**은 선택한 글꼴의 원본과 라이선스를 받아 앱에 등록하며, PDF와 오프라인 편집본은 기존과 같이 등록 글꼴을 사용합니다. 일부 대형 글꼴은 편집본 파일 크기를 위해 미리보기만 가능할 수 있습니다.
+
+검색 데이터는 [Google Fonts 목록](https://fonts.google.com/metadata/fonts)과 [공개 글꼴 저장소](https://github.com/google/fonts)에 함께 있는 공개 글꼴 이름·한글/영문 지원·분류만 포함합니다. 원본 확인 정보는 [목록 파일](fonts/catalog/google-v1.json)에 기록되어 있습니다.
+
 ## GitHub에 올리고 Vercel로 배포하기
 
 1. ZIP을 풀고 GitHub에 이 편집기 전용 저장소를 만듭니다. 예시 이름은 `tips-bookcover-maker`입니다.

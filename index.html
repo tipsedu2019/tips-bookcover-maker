@@ -295,6 +295,16 @@
   }
   #googleFeedback:empty { display:none }
   #googleFeedback[data-error="true"],#googleFeedback[role="alert"],#googleFeedback.form-error { color:#923d36 }
+  .google-filters,.google-more,.google-preview{margin:0 20px 10px}
+  .google-filters{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:#46544b;font-size:12px}
+  #googleLanguage{min-height:38px;border:1px solid #d4d9d5;border-radius:8px;background:white;padding:4px 8px;color:#23352b;font:inherit}
+  #googleCount{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+  .google-more:not(:has(button:not([hidden]))){display:none}
+  .google-more .action{width:100%;min-height:40px}
+  .google-preview{padding:10px 13px;border:1px solid #dce4df;border-radius:10px;background:#f8faf9}
+  #googlePreviewLabel{margin:0;color:#49584f;font-size:11px}
+  #googleSample{margin:.28rem 0 0;min-height:1.3em;font-size:clamp(21px,5vw,30px);line-height:1.35;color:#15241b;overflow-wrap:anywhere}
+  .google-choice .lang{font-size:11px}
   #googleFetch { min-width:96px }
 }
 @media screen and (max-width:780px) {
@@ -303,7 +313,8 @@
 }
 @media screen and (max-width:520px) {
   #googleDialog .field,#googleDialog .dialog-desc,#googleChoices,#googleFeedback { margin-inline:16px }
-  #googleChoices { gap:6px;max-height:min(32vh,220px) }
+  #googleChoices { gap:6px;max-height:min(27vh,220px) }
+  .google-filters,.google-more,.google-preview{margin-inline:16px}
   .google-choice { padding:7px 8px }
 }
 
@@ -1000,11 +1011,14 @@
 </dialog>
 <dialog id="googleDialog" class="dialog" aria-labelledby="googleHeading"><form id="googleForm">
   <div class="dialog-bar"><h2 id="googleHeading">Google Fonts에서 추가</h2><button type="button" class="icon-button close-dialog" aria-label="닫기"><i data-icon="x"></i></button></div>
-  <label class="field google-search"><span>글꼴 이름</span><input type="search" id="googleName" placeholder="예: Hahmlet" maxlength="95" autocomplete="off" required><small>추천 글꼴을 고르거나 Google Fonts의 영문 이름을 입력하세요.</small></label>
-  <div id="googleChoices" class="google-choices" role="group" aria-label="추천 글꼴"></div>
+  <label class="field google-search"><span>글꼴 이름</span><input type="search" id="googleName" placeholder="예: 함렛, Libre Baskerville" maxlength="95" autocomplete="off" required><small>한글 또는 영문 이름으로 검색하세요. 글꼴은 선택할 때만 불러옵니다.</small></label>
+  <div class="google-filters"><label for="googleLanguage">글자 지원</label><select id="googleLanguage"><option value="all">전체</option><option value="ko">한글 지원</option><option value="en">영문 지원</option></select><span id="googleCount" role="status"></span></div>
+  <div id="googleChoices" class="google-choices" role="group" aria-label="Google 글꼴 검색 결과"></div>
+  <div class="google-more"><button id="googleMore" class="action secondary" type="button" hidden>더 보기</button></div>
+  <div id="googlePreview" class="google-preview" hidden><p id="googlePreviewLabel" role="status"></p><p id="googleSample"></p></div>
   <label class="field"><span>적용 위치</span><select class="font-select-target" id="googleTarget"><option value="title">앞표지 제목</option><option value="back">뒤표지 문구</option><option value="info">부제·학원 정보</option></select></label>
   <p class="dialog-desc" id="googleFeedback" role="status">처음 가져올 때 인터넷 연결이 필요합니다.</p>
-  <div class="dialog-actions"><button type="button" class="action secondary close-dialog">닫기</button><button id="googleFetch" type="submit" class="action primary">글꼴 가져오기</button></div>
+  <div class="dialog-actions"><button type="button" class="action secondary close-dialog">닫기</button><button id="googleFetch" type="submit" class="action primary">글꼴 적용</button></div>
 </form></dialog>
 <div class="toast" id="toast" hidden><span id="toastMessage" role="status" aria-live="polite"></span><button type="button" id="undoAction" hidden>삭제 취소</button><button type="button" id="undoDesign" hidden>디자인 적용 취소</button></div>
 <script id="projectSeed" type="application/json">{"version":1,"id":"tips-origin-v1","active":"reading","books":[],"common":{}}</script>
@@ -3560,8 +3574,15 @@ window.TIPS_DESIGN_PRESETS = [
     doc.querySelector('#toast').hidden=true;doc.querySelector('#undoAction').hidden=true;doc.querySelector('#undoDesign').hidden=true;doc.querySelector('#manageNotice').hidden=true;
     doc.querySelector('#kindError').hidden=true;doc.querySelector('#googleFetch').disabled=false;
     doc.querySelector('#googleName').disabled=false;doc.querySelector('#googleTarget').disabled=false;
+    doc.querySelector('#googleLanguage').disabled=false;doc.querySelector('#googleLanguage').value='all';
+    doc.querySelector('#googleMore').hidden=true;doc.querySelector('#googleMore').disabled=false;
+    doc.querySelector('#googleCount').textContent='';
+    doc.querySelector('#googlePreview').hidden=true;
+    doc.querySelector('#googlePreviewLabel').textContent='';
+    doc.querySelector('#googleSample').textContent='';doc.querySelector('#googleSample').removeAttribute('style');
+    doc.querySelector('#tipsGooglePreviewCss')?.remove();
     doc.querySelector('#googleFetch').removeAttribute('aria-busy');
-    doc.querySelector('#googleFetch').textContent='글꼴 가져오기';doc.querySelector('#googleFeedback').textContent='처음 가져올 때 인터넷 연결이 필요합니다.';
+    doc.querySelector('#googleFetch').textContent='글꼴 적용';doc.querySelector('#googleFeedback').textContent='처음 가져올 때 인터넷 연결이 필요합니다.';
     const exportDialog=doc.querySelector('#pdfFormatDialog');
     exportDialog.style.removeProperty('--pdf-preview-accent');
     for(const control of exportDialog.querySelectorAll('button,input'))control.disabled=false;
@@ -3708,33 +3729,129 @@ window.TIPS_DESIGN_PRESETS = [
     });
     return match?.id;
   }
-  function googleRecommendations(){
-    const choices=$('#googleChoices'),query=googleName.value.trim().toLocaleLowerCase();
-    choices.replaceChildren();
-    for(const family of window.TIPS_GOOGLE_FONTS){
-      if(bundledIdFor(family.name,'title'))continue;
-      if(query && ![family.name,family.label].some(s=>s.toLocaleLowerCase().includes(query)))continue;
-      const button=elem('button','google-choice');button.type='button';button.dataset.family=family.name;
-      button.setAttribute('aria-pressed',String(query===family.name.toLowerCase()));
-      button.append(elem('span','',family.name),elem('small','',family.lang==='ko'?family.label:'영문'));choices.append(button);
-    }
-    if(!choices.childElementCount)choices.append(elem('p','','입력한 이름으로 Google Fonts에서 가져올 수 있습니다.'));
+  let googleIndex=null,googleIndexJob=null,googleLimit=24,googleIndexFailed=false,googlePreviewLink=null;
+  const compactGoogleName=value=>value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');
+  const fallbackGoogleRows=()=>window.TIPS_GOOGLE_FONTS.map(f=>[f.name,f.lang==='ko'?3:2,'추천',f.lang==='ko'?f.label:'']);
+  const googleIndexPath=location.protocol==='file:'?'https://tips-bookcover-maker.vercel.app/fonts/catalog/google-v1.json':'./fonts/catalog/google-v1.json';
+  async function loadGoogleCatalog(){
+    if(googleIndex||googleIndexJob)return;
+    googleIndexFailed=false;
+    googleIndexJob=(async()=>{
+      try{
+        const r=await fetch(googleIndexPath,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(6000)});
+        if(!r.ok)throw new Error('glossary unavailable');
+        const bytes=await r.text();
+        if(bytes.length>120000)throw new Error('glossary oversized');
+        const rows=JSON.parse(bytes).entries;
+        if(!Array.isArray(rows)||rows.length<100||rows.length>3000||!rows.every(row=>Array.isArray(row)&&row.length===4&&
+          /^[A-Za-z0-9][A-Za-z0-9 ()&+.-]{0,90}$/.test(row[0])&&[2,3].includes(row[1])&&
+          typeof row[2]==='string'&&row[2].length<16&&typeof row[3]==='string'&&row[3].length<75))throw new Error('invalid glossary');
+        googleIndex=rows;
+      }catch{googleIndexFailed=true}
+      finally{
+        googleIndexJob=null;
+        if(googleDialog.open)googleRecommendations();
+      }
+    })();
+    googleRecommendations();
   }
+  function googleRecommendations(){
+    const choices=$('#googleChoices'),input=googleName.value.trim(),query=compactGoogleName(input);
+    const language=$('#googleLanguage').value;
+    const source=googleIndex||fallbackGoogleRows();
+    const hits=[];
+    for(const row of source){
+      const [name,langs,,alias]=row;
+      if(language==='ko'&&!(langs&1)||language==='en'&&!(langs&2))continue;
+      const canonical=compactGoogleName(name),local=compactGoogleName(alias);
+      const score=!query?0:canonical===query||local===query?0:canonical.startsWith(query)||local.startsWith(query)?1:
+        canonical.includes(query)||local.includes(query)?2:3;
+      if(score<3)hits.push({row,score});
+    }
+    if(query)hits.sort((a,b)=>a.score-b.score);
+    choices.replaceChildren();
+    for(const {row:[name,langs,category,alias]} of hits.slice(0,googleLimit)){
+      const button=elem('button','google-choice');button.type='button';button.dataset.family=name;
+      button.dataset.korean=String(Boolean(langs&1));
+      button.setAttribute('aria-pressed',String(input.toLowerCase()===name.toLowerCase()));
+      button.append(elem('span','',name),elem('small','lang',[alias,langs&1?'한글·영문':'영문',category].filter(Boolean).join(' · ')));
+      choices.append(button);
+    }
+    if(!hits.length)choices.append(elem('p','','검색 결과가 없어요. Google Fonts의 영문 이름을 그대로 입력해 적용할 수도 있어요.'));
+    $('#googleMore').hidden=hits.length<=googleLimit;
+    $('#googleCount').textContent=googleIndex?(hits.length.toLocaleString('ko-KR')+'종'+(hits.length>googleLimit?' · '+googleLimit+'종 표시':'')):
+      googleIndexFailed?'추천 목록만 표시':'목록 불러오는 중…';
+    $('#googleMore').disabled=Boolean(googleRequest);
+    for(const button of choices.querySelectorAll('button'))button.disabled=Boolean(googleRequest);
+  }
+  function clearGooglePreview(){
+    googlePreviewLink?.remove();googlePreviewLink=null;
+    $('#googleSample').textContent='';
+    $('#googleSample').style.removeProperty('font-family');
+    $('#googlePreview').hidden=true;
+  }
+  function showGooglePreview(family,korean){
+    clearGooglePreview();
+    const sample=$('#googleSample'),title=$('#googlePreviewLabel');
+    if(!/^[A-Za-z0-9][A-Za-z0-9 ()&+.-]{0,90}$/.test(family))return;
+    const example=korean?'팁스 교재 표지 · 가나다 Aa 123':'TIPS Workbook · Aa Bb 123';
+    const url=new URL('https://fonts.googleapis.com/css2');
+    // This is always a fixed demonstration phrase, never any text from a user cover.
+    url.search=new URLSearchParams({family,text:example,display:'swap'}).toString();
+    const link=document.createElement('link');
+    link.id='tipsGooglePreviewCss';link.rel='stylesheet';link.href=url.href;link.referrerPolicy='no-referrer';
+    googlePreviewLink=link;title.textContent=family+' 미리보기 불러오는 중…';$('#googlePreview').hidden=false;
+    const unavailable=()=>{
+      if(googlePreviewLink===link)title.textContent=family+' 미리보기를 불러오지 못했어요. 글꼴 적용은 시도할 수 있어요.';
+    };
+    const wait=window.setTimeout(()=>{if(!sample.textContent)unavailable()},8000);
+    link.addEventListener('error',()=>{clearTimeout(wait);unavailable()},{once:true});
+    link.addEventListener('load',async()=>{
+      if(googlePreviewLink!==link)return;
+      try{
+        const faces=await document.fonts.load('32px "'+family+'"',example);
+        if(!faces.length||faces.some(face=>face.status!=='loaded')){unavailable();return}
+        if(googlePreviewLink!==link)return;
+        clearTimeout(wait);
+        sample.style.fontFamily='"'+family+'",sans-serif';
+        sample.textContent=example;title.textContent=family+' · 브라우저 미리보기';
+      }catch{unavailable()}
+    },{once:true});
+    document.head.append(link);
+  }
+
   function reportGoogle(message,isError=false){googleFeedback.textContent=message;googleFeedback.dataset.error=String(isError)}
   function googleBusy(value){
     $('#googleFetch').disabled=value;googleName.disabled=value;$('#googleTarget').disabled=value;
-    $('#googleFetch').textContent=value?'가져오는 중…':'글꼴 가져오기';
+    $('#googleFetch').textContent=value?'글꼴 적용 중…':'글꼴 적용';
+    $('#googleLanguage').disabled=value;$('#googleMore').disabled=value;
     for(const btn of $$('#googleChoices button'))btn.disabled=value;
     window.TIPS_SELECTS.refresh();
     if(value)$('#googleFetch').setAttribute('aria-busy','true');else $('#googleFetch').removeAttribute('aria-busy');
   }
   $('#openGoogleFonts').onclick=()=>{
-    googleName.value='';$('#googleTarget').value='title';googleRecommendations();googleBusy(false);
-    reportGoogle('처음 가져올 때 인터넷 연결이 필요합니다.');googleDialog.showModal();googleName.focus();
+    googleName.value='';$('#googleTarget').value='title';$('#googleLanguage').value='all';googleLimit=24;
+    googleRecommendations();googleBusy(false);
+    reportGoogle('미리보기는 예시 문구만 불러옵니다. 편집 중인 표지 내용은 전송하지 않아요.');
+    googleDialog.showModal();googleName.focus();loadGoogleCatalog();
   };
-  $('#googleChoices').onclick=e=>{const b=e.target.closest('[data-family]');if(!b)return;googleName.value=b.dataset.family;googleRecommendations();$('#googleFetch').focus()};
-  googleName.oninput=()=>{googleRecommendations();reportGoogle('가져온 글꼴은 편집본에 함께 저장됩니다.')};
-  googleDialog.addEventListener('close',()=>{googleRequest?.abort();googleRequest=null;googleBusy(false)});
+  $('#googleChoices').onclick=e=>{
+    const b=e.target.closest('[data-family]');if(!b)return;
+    googleName.value=b.dataset.family;
+    for(const item of $$('#googleChoices button'))item.setAttribute('aria-pressed',String(item===b));
+    showGooglePreview(b.dataset.family,b.dataset.korean==='true');
+  };
+  $('#googleLanguage').onchange=()=>{googleLimit=24;googleRecommendations()};
+  $('#googleMore').onclick=()=>{
+    const count=$$('#googleChoices button').length;
+    googleLimit+=24;googleRecommendations();
+    $$('#googleChoices button')[count]?.focus();
+  };
+  googleName.oninput=()=>{
+    clearGooglePreview();googleLimit=24;googleRecommendations();
+    reportGoogle('적용한 글꼴은 편집본과 함께 저장됩니다.');
+  };
+  googleDialog.addEventListener('close',()=>{googleRequest?.abort();googleRequest=null;clearGooglePreview();googleBusy(false)});
   $('#googleForm').onsubmit=async e=>{
     e.preventDefault();if(googleRequest||!active())return;
     const name=googleName.value.trim(), role=$('#googleTarget').value;
@@ -3743,16 +3860,19 @@ window.TIPS_DESIGN_PRESETS = [
     const request=new AbortController();googleRequest=request;googleBusy(true);reportGoogle('글꼴 파일을 확인하고 있습니다.');
     try{
       await initialized;
-      const known=window.TIPS_GOOGLE_FONTS.find(f=>f.label===name||f.name.toLowerCase()===name.toLowerCase());
-      const key=familyKey(known?.name||name);
+      const matched=googleIndex?.find(f=>f[0].toLowerCase()===name.toLowerCase()||
+          f[3].split(' ').includes(name));
+      const requested=matched?.[0]||name;
+      const known=window.TIPS_GOOGLE_FONTS.find(f=>f.label===requested||f.name.toLowerCase()===requested.toLowerCase());
+      const key=familyKey(known?.name||requested);
       const found=typeAPI.getLibrary().find(f=>key&&f.tipsFontSource?.endsWith('/'+key));
-      const cached=bundledIdFor(known?.name||name,role)||found?.id;
+      const cached=bundledIdFor(known?.name||requested,role)||found?.id;
       if(cached){
         const book=data.books.find(b=>b.id===target.id);
         if(book){book[role+'Font']=cached;syncType();paint();persist()}
         showFontStatus('‘'+(found?.label||known?.name||name)+'’을 '+target.text+'에 적용했습니다.');
       } else {
-        const file=await window.fetchGoogleFont(name,{signal:request.signal});
+        const file=await window.fetchGoogleFont(requested,{signal:request.signal});
         if(request.signal.aborted)return;
         const job=importFont(file,target);pendingImport=job.catch(()=>{});
         await job;

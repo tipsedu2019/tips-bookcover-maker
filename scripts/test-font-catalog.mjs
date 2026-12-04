@@ -30,3 +30,22 @@ for (const entry of entries) {
   }
 }
 console.log(`Font selection, binary integrity and OFL notices: ${entries.length} families`);
+
+const catalogue = JSON.parse(await fromRepo('fonts/catalog/google-v1.json'));
+assert.equal(catalogue.version, 1);
+assert.equal(catalogue.source,'https://fonts.google.com/metadata/fonts');
+assert.match(catalogue.sourceSha256,/^[\da-f]{64}$/);
+assert.match(catalogue.repositoryTree,/^https:\/\/github\.com\/google\/fonts\/tree\/[\da-f]{40}$/);
+assert.ok(catalogue.entries.length > 1800);
+assert.ok(catalogue.entries.filter(row=>row[1]&1).length >= 38);
+assert.equal(new Set(catalogue.entries.map(row=>row[0])).size,catalogue.entries.length);
+for (const [name,langs,kind,alias] of catalogue.entries) {
+  assert.match(name,/^[A-Za-z0-9][A-Za-z0-9 ()&+.-]{0,90}$/);
+  assert.ok([2,3].includes(langs));
+  assert.ok(['고딕','명조','제목용','손글씨','고정폭'].includes(kind));
+  assert.equal(typeof alias,'string');
+}
+assert.ok(catalogue.entries.some(x=>x[0]==='Hahmlet' && x[3]==='함렛'));
+assert.ok(catalogue.entries.some(x=>x[0]==='Libre Baskerville' && x[1]===2));
+assert.doesNotMatch(html,/<link[^>]*fonts\.googleapis/);
+console.log(`Google Fonts catalogue: ${catalogue.entries.length} searchable names, no eager web fonts`);
